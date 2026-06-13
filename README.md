@@ -4,7 +4,7 @@
 
 * **Nombre:** Patricio Medina Batún
 * **Grupo:** 1B
-* **Cuatrimestre:** 2do Cuatrimestre
+* **Cuatrimestre:** Tercer Cuatrimestre
 * **Carrera:** Ingeniería en Desarrollo de Software y Negocios Digitales
 * **Universidad:** Tecnológico de Software
 * **Profesor:** Jorge Javier Pedrozo Romero
