@@ -1,4 +1,4 @@
-# Arquitectura de Software - Actividad #14 - Práctica .NET: Implementar MVC con ASP.NET Core
+# Arquitectura de Software - Actividad #18 - Práctica .NET: API y Arquitectura Hexagonal
 
 ## Información del Estudiante
 
@@ -13,159 +13,86 @@
 
 ## Sistema de Gestión de Citas Médicas
 
-Este proyecto es una aplicación web MVC desarrollada en .NET que permite administrar información relacionada con pacientes, médicos y citas médicas, siendo este un proyecto académico para el curso de estructura de software.
+Este proyecto es una aplicación desarrollada en .NET que permite administrar información relacionada con pacientes, médicos y citas médicas, siendo este un proyecto académico para el curso de estructura de software.
 
-El sistema facilita el registro y visualización de pacientes, médicos y citas, organizando la información mediante el patrón de arquitectura Modelo-Vista-Controlador (MVC). Esto permite mantener una estructura ordenada, escalable y fácil de mantener.
+En esta etapa, el sistema evolucionó de un patrón MVC tradicional a una Arquitectura Hexagonal (Puertos y Adaptadores). Esto permitió separar completamente las reglas del negocio de la tecnología de internet, creando una API REST independiente que consume archivos JSON locales sin afectar el núcleo de la aplicación.
 
 ## Características
 
-* Registro y gestión de pacientes.
-* Registro y gestión de médicos.
-* Administración de citas médicas.
-* Organización mediante arquitectura MVC.
-* Interfaz web desarrollada con Razor Views.
-* Separación clara entre modelos, vistas y controladores.
-* Código estructurado para futuras ampliaciones.
+* Registro y gestión de pacientes, médicos y citas.
+* Separación física en capas: Domain, Application, Infrastructure, Web y Api.
+* Interfaz web original mantenida intacta (MVC).
+* Nueva API REST implementada para el consumo de datos multiplataforma.
+* Inyección de dependencias para intercambiar fuentes de datos (memoria o JSON).
+* Implementación de la capa de Aplicación mediante Servicios.
 
-## Cómo funciona el sistema
+## Estructura de la Solución (Arquitectura Hexagonal)
 
-* **Inicio de la aplicación:** El usuario accede al sistema desde el navegador.
-* **Gestión de pacientes:** Se pueden visualizar y administrar los datos de los pacientes.
-* **Gestión de médicos:** Se registran y consultan médicos con su especialidad y número de licencia.
-* **Gestión de citas:** Se programan citas asociando pacientes y médicos.
-* **Controladores MVC:** Procesan las solicitudes y retornan las vistas correspondientes.
-* **Modelos:** Representan las entidades principales del sistema.
-* **Vistas:** Presentan la información de manera visual e interactiva.
-
-## Estructura del proyecto
-
-    CitasApp/
-    ├── Areas/
-    │   └── Identity/
+    CitasApp.sln
+    ├── CitasApp.Domain/
+    │   ├── Models/
+    │   └── Interfaces/
     │
-    ├── Controllers/
-    │   ├── HomeController.cs
-    │   ├── PacienteController.cs
-    │   ├── MedicoController.cs
-    │   └── CitaController.cs
+    ├── CitasApp.Application/
+    │   └── Services/
+    │       ├── PacienteService.cs
+    │       ├── MedicoService.cs
+    │       └── CitaService.cs
     │
-    ├── Data/
-    │   ├── ApplicationDbContext.cs
-    │   ├── Pacientes.json
-    │   ├── Medico.json
-    │   └── Cita.json
+    ├── CitasApp.Infrastructure/
+    │   └── Repositories/
+    │       ├── JsonPacienteRepository.cs
+    │       ├── JsonMedicoRepository.cs
+    │       └── JsonCitaRepository.cs
     │
-    ├── Migrations/
+    ├── CitasApp.Web/ (Proyecto MVC original)
     │
-    ├── Models/
-    │   ├── Paciente.cs
-    │   ├── Medico.cs
-    │   ├── Cita.cs
-    │   ├── EstadoCita.cs
-    │   └── ErrorViewModel.cs
-    │
-    ├── Properties/
-    │
-    ├── Views/
-    │   ├── Cita/
-    │   │   ├── Crear.cshtml
-    │   │   ├── Index.cshtml
-    │   │   └── PorPaciente.cshtml
-    │   │
-    │   ├── Home/
-    │   │   ├── Index.cshtml
-    │   │   └── Privacy.cshtml
-    │   │
-    │   ├── Medico/
-    │   │   ├── Crear.cshtml
-    │   │   ├── Detalle.cshtml
-    │   │   └── Index.cshtml
-    │   │
-    │   ├── Paciente/
-    │   │   ├── Crear.cshtml
-    │   │   ├── Detalle.cshtml
-    │   │   └── Index.cshtml
-    │   │
-    │   └── Shared/
-    │       ├── _Layout.cshtml
-    │       ├── _LoginPartial.cshtml
-    │       ├── _ValidationScriptsPartial.cshtml
-    │       └── Error.cshtml
-    │
-    ├── wwwroot/
-    │   ├── css/
-    │   ├── js/
-    │   └── lib/
-    │
-    ├── Program.cs
-    ├── appsettings.json
-    ├── appsettings.Development.json
-    ├── CitasApp.csproj
-    ├── CitasApp.slnx
-    ├── README.md
-    ├── .gitignore
-    └── .gitattributes
-
-## Imágenes y Capturas de Pantalla
-
-* Inicio 
-* Citas 
-* Médicos 
-* Pacientes 
+    └── CitasApp.Api/ (Nueva API REST)
+        ├── Controllers/
+        │   ├── PacientesController.cs
+        │   ├── MedicosController.cs
+        │   └── CitasController.cs
+        │
+        ├── data/
+        │   ├── pacientes.json
+        │   ├── medicos.json
+        │   └── citas.json
+        │
+        └── Program.cs
 
 ## Modelos principales
 
 ### Paciente
-Contiene información básica de los pacientes:
-* Id
-* Nombre
-* Apellido
-* Email
-* Telefono
+Contiene información básica de los pacientes: Id, Nombre, Apellido, Email, Telefono.
 
 ### Médico
-Contiene información profesional de los médicos:
-* Id
-* Nombre
-* Apellido
-* Especialidad
-* NumeroLicencia
+Contiene información profesional de los médicos: Id, Nombre, Apellido, Especialidad, NumeroLicencia.
 
 ### Cita
-Representa las citas médicas programadas:
-* Id
-* PacienteId
-* MedicoId
-* Fecha (DateOnly)
-* Hora (TimeOnly)
-* Motivo
-* Estado (Pendiente, Confirmada, Cancelada)
+Representa las citas médicas programadas: Id, PacienteId, MedicoId, Fecha, Hora, Motivo, Estado.
 
-## Archivos principales
+## Imágenes y Capturas de Pantalla
 
-* **Program.cs** – Configuración principal y arranque de la aplicación.
-* **Controllers/** – Controladores encargados de gestionar las solicitudes.
-* **Models/** – Entidades principales del sistema.
-* **Views/** – Interfaz visual para los usuarios.
-* **Data/** – Configuración y acceso a datos.
-* **wwwroot/** – Recursos estáticos como CSS, JavaScript e imágenes.
-* **appsettings.json** – Configuración general del proyecto.
+![](<Imagenes/Captura de pantalla 2026-06-19 231315.png>)
+![](<Imagenes/Captura de pantalla 2026-06-19 231326.png>)
+![](<Imagenes/Captura de pantalla 2026-06-19 231401.png>)
+![](<Imagenes/Captura de pantalla 2026-06-19 231519.png>)
 
 ---
 
 ## Preguntas de reflexión
 
-* **¿Qué proyecto cambiarías si mañana decides guardar los datos en una base de datos SQL en lugar de JSON?**
-cambiaría el de infraestructura porque ahí es donde pusimos los repositorios de los datos, así que ahí pondría lo de sql
+* **¿Por qué los controllers de la API heredan de `ControllerBase` y no de `Controller`?**
+heredan de controllerbase porque es una api, y las apis solo mandan datos y no muestran páginas web, así que no necesitamos las vistas html que trae el controller normal
 
-* **¿Qué proyecto cambiarías si quieres agregar una API REST para la app móvil?**
-creo que cambiaría el web o haría uno nuevo para la api porque es la parte de afuera que se conecta con los usuarios
+* **¿Por qué `CitasApp.Api` necesita referenciar `CitasApp.Infrastructure` si los controllers nunca la usan directamente?**
+la necesita referenciar porque en el archivo program le tenemos que configurar qué repositorios reales vamos a usar, para que todo se inyecte y se conecte aunque los controladores no los toquen directamente
 
-* **¿Por qué `Domain` no debe referenciar a `Infrastructure`?**
-porque el dominio es lo principal de la app y no tiene que saber nada de las bases de datos o de internet para que no se rompa todo si cambiamos algo
+* **Si la clínica quisiera agregar autenticación, ¿en qué capa la implementarías?**
+yo la pondría en la capa de la api o en la de aplicación, para que revise las contraseñas y quién entra antes de llegar a la lógica importante del negocio
 
-* **Ahora que lo viviste — ¿por qué se hizo en una rama y no en `main`?**
-se hizo en una rama para no echar a perder el código que ya funcionaba en el main por si me equivocaba moviendo las carpetas
+* **Consume tu API desde el navegador — ¿qué diferencia hay con consumirla desde PowerShell o Terminal?**
+en el navegador solo veo todo el texto amontonado en la pantalla blanca, y en la terminal de powershell se ve en formato de código y te da más información de la conexión del servidor
 
 ---
 
@@ -175,4 +102,4 @@ Durante el desarrollo de este proyecto se utilizó apoyo de herramientas de Inte
 
 ## Objetivo de la práctica
 
-Refactorizar la aplicación web MVC hacia una Arquitectura Hexagonal dividiendo la solución en múltiples proyectos físicos.
+Refactorizar la aplicación web MVC hacia una Arquitectura Hexagonal dividiendo la solución en múltiples proyectos físicos, e implementar una API REST funcional que exponga los casos de uso del sistema comunicándose con la infraestructura a través de puertos y adaptadores.
