@@ -82,17 +82,17 @@ Representa las citas médicas programadas: Id, PacienteId, MedicoId, Fecha, Hora
 
 ## Preguntas de reflexión
 
-* **¿Por qué los controllers de la API heredan de `ControllerBase` y no de `Controller`?**
-heredan de controllerbase porque es una api, y las apis solo mandan datos y no muestran páginas web, así que no necesitamos las vistas html que trae el controller normal
+* **¿Qué principio SOLID aplica el Decorator al no modificar JsonPacienteRepository?**
+aplica el de responsabilidad única porque ahora cada clase hace una sola cosa, el repositorio normal solo guarda los datos y el decorador solo se encarga de imprimir los mensajes en la consola, y también el de abierto y cerrado porque le agregamos cosas nuevas sin tocar el archivo original
 
-* **¿Por qué `CitasApp.Api` necesita referenciar `CitasApp.Infrastructure` si los controllers nunca la usan directamente?**
-la necesita referenciar porque en el archivo program le tenemos que configurar qué repositorios reales vamos a usar, para que todo se inyecte y se conecte aunque los controladores no los toquen directamente
+* **¿Qué principio SOLID aplica el Factory al centralizar la decisión de creación?**
+cumple el principio de abierto y cerrado ocp, porque está abierto para extenderse y si mañana queremos agregar otra base de datos solo agregamos un caso nuevo al switch y listo, no tenemos que cambiar todo el código del sistema
 
-* **Si la clínica quisiera agregar autenticación, ¿en qué capa la implementarías?**
-yo la pondría en la capa de la api o en la de aplicación, para que revise las contraseñas y quién entra antes de llegar a la lógica importante del negocio
+* **¿Podrías apilar dos Decorators? Por ejemplo: logging + caché. ¿Cómo lo harías?**
+sí se puede, lo haría en el archivo program inyectando uno adentro del otro, primero meto el repositorio real adentro del decorador de caché y luego meto ese decorador adentro del decorador de logging, como si fueran capas de una cebolla porque al final todos usan la misma interfaz
 
-* **Consume tu API desde el navegador — ¿qué diferencia hay con consumirla desde PowerShell o Terminal?**
-en el navegador solo veo todo el texto amontonado en la pantalla blanca, y en la terminal de powershell se ve en formato de código y te da más información de la conexión del servidor
+* **¿Dónde agregarías el LoggingPacienteRepository en el diagrama C4 de tu proyecto?**
+lo agregaría en el nivel 3 que es el diagrama de componentes, lo pondría adentro del contenedor de infraestructura justo al ladito de donde están los repositorios json y de memoria porque forma parte de esa misma capa de acceso a datos
 
 ---
 

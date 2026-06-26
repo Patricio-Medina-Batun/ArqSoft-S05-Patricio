@@ -2,6 +2,12 @@
   <Folder Name="/Elementos de la solución/">
     <File Path="README.md" />
   </Folder>
+  <Folder Name="/Elementos de la solución/Imagenes/">
+    <File Path="../../../OneDrive/Pictures/Screenshots/Captura de pantalla 2026-06-19 231315.png" />
+    <File Path="../../../OneDrive/Pictures/Screenshots/Captura de pantalla 2026-06-19 231326.png" />
+    <File Path="../../../OneDrive/Pictures/Screenshots/Captura de pantalla 2026-06-19 231401.png" />
+    <File Path="../../../OneDrive/Pictures/Screenshots/Captura de pantalla 2026-06-19 231519.png" />
+  </Folder>
   <Project Path="../CitasApp.Api/CitasApp.Api.csproj" Id="72c60abb-c1d9-4f0c-88e0-8e7b754fa409" />
   <Project Path="../CitasApp.Application/CitasApp.Application.csproj" Id="a9c6e940-9578-4633-8a51-50742024a4cf" />
   <Project Path="../CitasApp.Domain/CitasApp.Domain.csproj" Id="cd6a67f2-e976-441e-9a1b-0d6ac3b675b9" />
